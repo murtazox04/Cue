@@ -70,17 +70,17 @@ async def _promo(client: httpx.AsyncClient, send_at: datetime, **fields: Any) ->
 
 async def test_marketing_texts_wait_for_legal_hours(client: httpx.AsyncClient) -> None:
     await _shopper(client, region="US-FL")
-    late = datetime(2026, 12, 2, 4, 0, tzinfo=UTC)  # 23:00 Tuesday in New York
+    late = datetime(2037, 12, 2, 4, 0, tzinfo=UTC)  # 23:00 Tuesday in New York
     message = await _promo(client, late)
     assert message["status"] == "queued"
-    assert message["send_at"].startswith("2026-12-02T13:00")  # 08:00 local
+    assert message["send_at"].startswith("2037-12-02T13:00")  # 08:00 local
 
     # Transactional texts are not marketing: they go when asked.
     receipt = await _promo(client, late, category="transactional")
-    assert receipt["send_at"].startswith("2026-12-02T04:00")
+    assert receipt["send_at"].startswith("2037-12-02T04:00")
     # Neither are marketing pushes.
     push = await _promo(client, late, channels=["push"])
-    assert push["send_at"].startswith("2026-12-02T04:00")
+    assert push["send_at"].startswith("2037-12-02T04:00")
 
 
 async def test_states_cap_marketing_texts_at_three_a_day(client: httpx.AsyncClient) -> None:
@@ -88,7 +88,7 @@ async def test_states_cap_marketing_texts_at_three_a_day(client: httpx.AsyncClie
     # A marketing category of your own, without Cue's default caps.
     deals = {"key": "deals", "marketing": True}
     assert (await client.post("/v1/categories", json=deals)).status_code == 201
-    noon = datetime(2026, 12, 2, 17, 0, tzinfo=UTC)
+    noon = datetime(2037, 12, 2, 17, 0, tzinfo=UTC)
     statuses = [(await _promo(client, noon, category="deals"))["status"] for _ in range(4)]
     assert statuses == ["queued", "queued", "queued", "suppressed"]
     capped = (await client.get("/v1/messages", params={"status": "suppressed"})).json()["items"]
@@ -99,8 +99,8 @@ async def test_states_cap_marketing_texts_at_three_a_day(client: httpx.AsyncClie
 
 async def test_recipients_outside_the_us_are_unaffected(client: httpx.AsyncClient) -> None:
     await _shopper(client, region="DE")
-    late = datetime(2026, 12, 2, 4, 0, tzinfo=UTC)
-    assert (await _promo(client, late))["send_at"].startswith("2026-12-02T04:00")
+    late = datetime(2037, 12, 2, 4, 0, tzinfo=UTC)
+    assert (await _promo(client, late))["send_at"].startswith("2037-12-02T04:00")
 
 
 async def test_stop_mutes_texts_and_start_brings_them_back(client: httpx.AsyncClient) -> None:
@@ -111,7 +111,7 @@ async def test_stop_mutes_texts_and_start_brings_them_back(client: httpx.AsyncCl
     assert shopper["preferences"]["muted_channels"] == ["sms"]
     assert "marketing" in shopper["preferences"]["unsubscribed_categories"]
 
-    noon = datetime(2026, 12, 2, 17, 0, tzinfo=UTC)
+    noon = datetime(2037, 12, 2, 17, 0, tzinfo=UTC)
     blocked = await _promo(client, noon, category="transactional")
     assert blocked["status_reason"] == "no_reachable_channel"
 
@@ -219,7 +219,7 @@ async def test_opt_ins_keep_the_wording_and_expire(client: httpx.AsyncClient) ->
         "method": "checkbox",
         "source": "https://shop.example/checkout",
         "ip": "198.51.100.7",
-        "expires_at": "2027-10-11T00:00:00Z",
+        "expires_at": "2040-10-11T00:00:00Z",
     }
     response = await client.post("/v1/recipients/shopper/consent", json=consent)
     assert response.status_code == 201, response.text
@@ -231,7 +231,7 @@ async def test_opt_ins_keep_the_wording_and_expire(client: httpx.AsyncClient) ->
     assert change["provenance"]["api_key"] == "tests"
 
     # Messages go while the opt-in holds, and stop once it has expired.
-    noon = datetime(2026, 12, 2, 17, 0, tzinfo=UTC)
+    noon = datetime(2037, 12, 2, 17, 0, tzinfo=UTC)
     assert (await _promo(client, noon, channels=["push"]))["status"] == "queued"
     expired = {**consent, "expires_at": "2026-01-01T00:00:00Z"}
     assert (await client.post("/v1/recipients/shopper/consent", json=expired)).status_code == 201
