@@ -97,8 +97,9 @@ async def test_it_explains_why_a_message_did_not_go_out(
     assert "notify-shipped" in event
     assert f"/console/messages/{ids['message']}" in event
 
-    found = await browser.get("/console/recipients", params={"id": "ann"})
-    assert found.headers["location"] == "/console/recipients/ann"
+    found = await browser.get("/console/recipients", params={"id": " ann "})
+    assert found.status_code == 200
+    assert "<h1>ann</h1>" in found.text
     missing = await browser.get("/console/recipients/nobody")
     assert missing.status_code == 404
 

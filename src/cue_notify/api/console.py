@@ -427,10 +427,11 @@ async def overview(request: Request, session: SessionDep, runtime: RuntimeDep) -
 
 
 @router.get("/recipients", response_class=HTMLResponse)
-async def find_recipient(request: Request, id: str = "") -> Response:
-    target = quote(id.strip(), safe="")
-    base = f"{_base(request)}/console"
-    return RedirectResponse(f"{base}/recipients/{target}" if target else base, 303)
+async def find_recipient(
+    request: Request, session: SessionDep, runtime: RuntimeDep, id: str = ""
+) -> Response:
+    """The search box: shows the person's page itself, so no URL is built from input."""
+    return await recipient_page(id.strip(), request, session, runtime)
 
 
 @router.get("/recipients/{external_id:path}", response_class=HTMLResponse)
