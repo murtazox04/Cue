@@ -15,7 +15,8 @@ type Clock = Callable[[], float]
 type Network = ipaddress.IPv4Network | ipaddress.IPv6Network
 
 API_PREFIX = "/v1"
-PAGE_PREFIXES = ("/preferences", "/review", "/v1/preferences")
+# The console's sign-in takes an API key, so guesses there are limited like the token pages.
+PAGE_PREFIXES = ("/preferences", "/review", "/v1/preferences", "/console/login")
 TRACKING_PREFIX = "/v1/track"
 INBOUND_PREFIX = "/v1/inbound"
 FEEDBACK_PREFIXES = ("/v1/inbound/twilio/status", "/v1/inbound/resend", "/v1/inbound/ses")

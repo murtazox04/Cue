@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block body %}
+<h1>Dry run</h1>
+<p class="lead">What would Cue decide if this event happened now? Nothing is sent or stored.</p>
+<form method="post" action="{{ base }}/console/simulate">
+<input type="hidden" name="csrf" value="{{ csrf }}">
+<p><input type="text" name="name" placeholder="Event name, e.g. order.shipped" value="{{ name }}" required>
+<input type="text" name="recipient" placeholder="Recipient external id" value="{{ recipient }}" required></p>
+<p><textarea name="data" placeholder='Event data as JSON, e.g. {"order_id": "A-1"}'>{{ data }}</textarea></p>
+<button>Run</button></form>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+{% if ran %}<h2>Result</h2>{% include "outcomes.html" %}{% endif %}
+{% endblock %}

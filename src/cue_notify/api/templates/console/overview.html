@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block body %}
+<h1>What did not go out, and why</h1>
+<p class="lead">Messages created in the last 24 hours.</p>
+<form class="inline" method="get" action="{{ base }}/console/recipients">
+<input type="text" name="id" placeholder="Recipient external id" required>
+<button>Look up a person</button></form>
+<div class="card"><strong>By status:</strong>
+{% for status, count in statuses %}<span class="s-{{ status }}">{{ status }}</span> {{ count }}{% if not loop.last %} · {% endif %}{% else %}no messages yet{% endfor %}</div>
+{% if reasons %}<h2>Top reasons</h2><div class="table"><table>
+<tr><th>Messages</th><th>Reason</th></tr>
+{% for reason, count in reasons %}<tr><td>{{ count }}</td><td>{{ reason }}</td></tr>{% endfor %}
+</table></div>{% endif %}
+<h2>Latest not sent</h2>{% include "messages.html" %}
+{% endblock %}

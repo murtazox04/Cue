@@ -1,0 +1,7 @@
+{% if messages %}<div class="table"><table>
+<tr><th>When</th>{% if show_recipient %}<th>Person</th>{% endif %}<th>Status</th>
+<th>Category</th><th>Why</th></tr>
+{% for m in messages %}<tr><td class="nowrap"><a href="{{ base }}/console/messages/{{ m.id }}">{{ m.when }}</a></td>
+{% if show_recipient %}<td><a href="{{ base }}/console/recipients/{{ m.recipient_path }}">{{ m.recipient }}</a></td>{% endif %}
+<td class="s-{{ m.status }}">{{ m.status }}</td><td>{{ m.category }}</td><td>{{ m.why }}</td></tr>
+{% endfor %}</table></div>{% else %}<p class="muted">None.</p>{% endif %}

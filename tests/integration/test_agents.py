@@ -78,7 +78,7 @@ async def test_agents_have_a_per_person_budget(client: httpx.AsyncClient, bot: A
     agent = await bot()
     statuses = [(await _send(agent)).json() for _ in range(3)]
     assert [m["status"] for m in statuses] == ["queued", "queued", "suppressed"]
-    assert statuses[2]["status_reason"] == "agent_budget: 2 per 1 day, 0:00:00"
+    assert statuses[2]["status_reason"] == "agent_budget: 2 per 1 day"
     assert statuses[0]["agent"] == "support-bot"
     # Your own backend is not bound by the agent's budget.
     assert (await _send(client)).json()["status"] == "queued"

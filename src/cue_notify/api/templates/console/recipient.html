@@ -1,0 +1,26 @@
+{% extends "base.html" %}{% block body %}
+<h1>{{ recipient.external_id }}</h1>
+<p class="lead">Time zone {{ recipient.timezone or "not set (default)" }} · locale
+{{ recipient.locale or "not set" }}{% if recipient.region %} · region {{ recipient.region }}{% endif %}</p>
+<div class="card"><dl>
+<dt>Muted channels</dt><dd>{{ prefs.muted_channels | join(", ") or "none" }}</dd>
+<dt>Unsubscribed from</dt><dd>{{ prefs.unsubscribed_categories | join(", ") or "nothing" }}</dd>
+<dt>Quiet hours</dt><dd>{{ quiet_hours }}</dd></dl></div>
+<h2>Addresses</h2>{% if addresses %}<div class="table"><table>
+<tr><th>Channel</th><th>Address</th><th>Usable</th><th>Why not</th></tr>
+{% for a in addresses %}<tr><td>{{ a.channel }}</td><td>{{ a.value }}</td>
+<td class="s-{{ 'yes' if a.enabled else 'no' }}">{{ "yes" if a.enabled else "no" }}</td>
+<td>{{ a.disabled_reason or ("" if a.enabled else "disabled") }}{% if a.soft_bounces %} ({{ a.soft_bounces }} soft bounces){% endif %}</td></tr>
+{% endfor %}</table></div>{% else %}<p class="muted">No addresses: nothing can reach this person.</p>{% endif %}
+<h2>Messages</h2>{% include "messages.html" %}
+<h2>Events</h2>{% if events %}<div class="table"><table>
+<tr><th>When</th><th>Event</th><th>Rules</th></tr>
+{% for e in events %}<tr><td class="nowrap"><a href="{{ base }}/console/events/{{ e.id }}">{{ e.when }}</a></td>
+<td>{{ e.name }}</td><td>{{ e.summary }}</td></tr>{% endfor %}</table></div>
+{% else %}<p class="muted">None.</p>{% endif %}
+<h2>Consent ledger</h2>{% if changes %}<div class="table"><table>
+<tr><th>When</th><th>Source</th><th>Change</th></tr>
+{% for c in changes %}<tr><td class="nowrap">{{ c.when }}</td><td>{{ c.source }}</td>
+<td><code>{{ c.changes }}</code></td></tr>{% endfor %}</table></div>
+{% else %}<p class="muted">No changes recorded.</p>{% endif %}
+{% endblock %}

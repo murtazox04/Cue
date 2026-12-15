@@ -1,0 +1,6 @@
+{% if outcomes %}<div class="table"><table>
+<tr><th>Rule</th><th>Matched</th><th>Result</th></tr>
+{% for o in outcomes %}<tr><td>{{ o.rule }}</td>
+<td class="s-{{ 'yes' if o.matched else 'no' }}">{{ "yes" if o.matched else "no" }}</td>
+<td>{% if o.message_id %}<a href="{{ base }}/console/messages/{{ o.message_id }}">{{ o.status }}</a> {% elif o.status %}{{ o.status }} {% endif %}{{ o.why }}</td></tr>
+{% endfor %}</table></div>{% else %}<p class="muted">No enabled rule listens for this event.</p>{% endif %}

@@ -191,6 +191,16 @@ own infrastructure.
 
 See the [roadmap](https://github.com/murtazox04/Cue/blob/main/ROADMAP.md).
 
+## See why someone didn't get it
+
+Every decision is recorded, and the decision explorer at `/console` shows them in a
+browser: what did not go out today and why, one person's messages, events, addresses and
+consent history on one page, and a dry run of an event against your rules. Sign in with
+an admin key; it needs `api.secret_key`. See the
+[decision explorer](https://murtazox04.github.io/Cue/guides/console/).
+
+<img src="https://raw.githubusercontent.com/murtazox04/Cue/main/docs/assets/console-person.png" alt="One person in the decision explorer: a push address that works and an SMS number disabled by a bounce, each message with the decision in words, the events that caused them, and the consent ledger." width="720">
+
 ## Bring your own delivery
 
 Each route (`push`, `sms`, `email`, `ops-alerts`…) is backed by a **connector**:
@@ -198,7 +208,7 @@ Each route (`push`, `sms`, `email`, `ops-alerts`…) is backed by a **connector*
 | Connector | Use it when |
 |---|---|
 | `webhook` | You already have a sending service, or want full control. Cue POSTs signed JSON to it. |
-| `fcm`, `twilio`, `smtp`, `telegram` | You want a ready-made connector for these providers. |
+| `fcm`, `apns`, `twilio`, `smtp`, `ses`, `resend`, `slack`, `telegram` | You want a ready-made connector for these providers. Bounces and complaints from Twilio, SES and Resend come back as [delivery feedback](https://murtazox04.github.io/Cue/concepts/channels/#delivery-feedback). |
 | `console` | Local development: messages are logged. |
 | your own | Write a small class and register it as a plugin; see [custom connectors](https://murtazox04.github.io/Cue/guides/custom-channels/). |
 
@@ -220,7 +230,9 @@ rule.
   in the API for small installs), with PostgreSQL or SQLite. No Redis or message broker:
   the durable job queue lives in the database. Schedule `cuectl prune` yourself for
   retention.
-- **Observable.** Per-rule event outcomes, status reasons, Prometheus metrics, JSON logs.
+- **Observable.** Per-rule event outcomes and status reasons (also in the
+  [decision explorer](https://murtazox04.github.io/Cue/guides/console/)), Prometheus
+  metrics, JSON logs.
 - **Docs for tools.** [`llms.txt`](https://murtazox04.github.io/Cue/llms.txt) and
   [`AGENTS.md`](https://github.com/murtazox04/Cue/blob/main/AGENTS.md).
 

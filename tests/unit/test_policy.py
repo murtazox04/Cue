@@ -138,5 +138,5 @@ def test_expiry_and_limit_reasons() -> None:
     assert not policy.expired(now, now + timedelta(seconds=1))
     cap = policy.FrequencyCap(period=timedelta(days=1), limit=3)
     assert policy.limit_reason(SuppressionReason.FREQUENCY_CAP, cap) == (
-        "frequency_cap: 3 per 1 day, 0:00:00"
+        "frequency_cap: 3 per 1 day"
     )

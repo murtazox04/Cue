@@ -6,6 +6,24 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.7.0] — 2026-12-15
+
+### Added
+- The decision explorer at `/console`: a read-only page in the browser that answers "why
+  didn't this person get it?". It shows what did not go out in the last day grouped by
+  reason, one person's messages, events, addresses and consent ledger on one page (with
+  times in their own time zone), each message's decision and each event's rule outcomes
+  in plain words, and a dry run of an event against the live rules. Sign in with an
+  admin key; the session is a cookie signed with `api.secret_key` and ends when the key
+  is revoked. Turn it off with `api.console = false`. See
+  [Decision explorer](https://murtazox04.github.io/Cue/guides/console/).
+
+### Changed
+- Cap and budget reasons name the period the way people say it: `frequency_cap: 3 per
+  1 day` and `agent_budget: 2 per 1 hour` instead of `3 per 1 day, 0:00:00` and
+  `2 per 1:00:00`. The part before the colon is unchanged; update any code that matches
+  the whole text.
+
 ## [0.6.1] — 2026-11-14
 
 ### Security
@@ -515,7 +533,8 @@ First public release of Cue, the attention layer between software, AI agents and
 - Line breaks in e-mail subjects are collapsed, and messages that cannot be built as
   e-mail fail over instead of retrying.
 
-[Unreleased]: https://github.com/murtazox04/Cue/compare/v0.6.1...HEAD
+[Unreleased]: https://github.com/murtazox04/Cue/compare/v0.7.0...HEAD
+[0.7.0]: https://github.com/murtazox04/Cue/compare/v0.6.1...v0.7.0
 [0.6.1]: https://github.com/murtazox04/Cue/compare/v0.6.0...v0.6.1
 [0.6.0]: https://github.com/murtazox04/Cue/compare/v0.5.4...v0.6.0
 [0.5.4]: https://github.com/murtazox04/Cue/compare/v0.5.3...v0.5.4

@@ -34,7 +34,7 @@ Policy reasons come first in the order Cue checks them. Some carry detail after 
 | `compliance: <cap> marketing texts per 24 hours (<source>)` | `suppressed` | US state texting cap, with `[compliance] us_texting_rules`. See [compliance](../guides/compliance.md). |
 | `cooldown` | `suppressed` | The rule already sent to this person within `cooldown_seconds`. |
 | `expired` | `suppressed` | The message could not go out before `expires_at`: quiet hours or texting hours pushed it past its expiry, it waited for approval too long, or it was still queued when it expired. |
-| `frequency_cap: <limit> per <period>` | `suppressed` | The category's rolling cap is used up around the send time, e.g. `frequency_cap: 3 per 1 day, 0:00:00`. |
+| `frequency_cap: <limit> per <period>` | `suppressed` | The category's rolling cap is used up around the send time, e.g. `frequency_cap: 3 per 1 day`. |
 | `fatigue` | `suppressed` | The person ignored this category's recent messages; see [policy](../concepts/policy.md). |
 | `agent_budget: <limit> per <period>` | `suppressed` | The sending agent used its attention budget for this person. |
 | `agent_not_allowed` | `suppressed` | Checked right before sending: the sending agent was disabled, or may no longer use the message's category. |

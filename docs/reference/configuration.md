@@ -37,6 +37,7 @@ Run `cuectl check` to validate a configuration.
 | `public_url` | none | Public base URL (with any path prefix). Enables [preference and unsubscribe links](../concepts/preferences.md). Requires `secret_key`. |
 | `secret_key` | none | Signs preference tokens, so the database never holds a working link. At least 32 characters; required with `public_url`. Set it as `CUE_API__SECRET_KEY`. See [below](#apisecret_key). |
 | `product_name` | none | Shown on the hosted preference page. |
+| `console` | `true` | Serve the read-only [decision explorer](../guides/console.md) at `/console`. It also needs `secret_key`, and sign-in needs an admin key. |
 | `max_body_bytes` | `1048576` | Larger request bodies get `413` before anything reads them. |
 | `max_broadcast_body_bytes` | `67108864` | The same limit for `POST /v1/broadcasts` with an admin key, whose audience can list a million ids. Without one, `max_body_bytes` applies. |
 | `trusted_proxies` | `[]` | Addresses or networks (`10.0.0.0/8`) of your reverse proxies. Only requests from them have `X-Forwarded-For` believed when rate limiting. |

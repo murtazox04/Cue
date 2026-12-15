@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% block body %}
+<h1>{{ title }}</h1>
+<p class="lead">To <a href="{{ base }}/console/recipients/{{ recipient_path }}">{{ recipient }}</a>
+· {{ m.category_key }} · {{ m.importance }} importance</p>
+<div class="card why"><strong class="s-{{ m.status }}">{{ m.status }}</strong> — {{ why }}</div>
+<div class="card"><dl>
+<dt>Planned channels</dt><dd>{{ m.channels | join(" → ") }}</dd>
+<dt>Sent through</dt><dd>{{ m.channel or "—" }}</dd>
+<dt>Send at</dt><dd>{{ times.send_at }}</dd><dt>Sent</dt><dd>{{ times.sent_at }}</dd>
+<dt>Delivered</dt><dd>{{ times.delivered_at }}</dd><dt>Opened</dt><dd>{{ times.opened_at }}</dd>
+<dt>Expires</dt><dd>{{ times.expires_at }}</dd><dt>Attempts</dt><dd>{{ m.attempts }}</dd>
+<dt>Origin</dt><dd>{% if m.event_id %}<a href="{{ base }}/console/events/{{ m.event_id }}">event</a>{% elif m.broadcast_id %}broadcast {{ m.broadcast_id }}{% else %}direct send{% endif %}{% if m.agent_key %} · agent {{ m.agent_key }}{% endif %}</dd>
+{% if m.reviewed_by %}<dt>Reviewed</dt><dd>{{ m.reviewed_by }} at {{ times.reviewed_at }}</dd>{% endif %}
+<dt>Template</dt><dd>{{ m.template_key or "—" }}{% if m.template_version %} v{{ m.template_version }}{% endif %} · {{ m.generated_by }}</dd>
+{% if m.provider_message_id %}<dt>Provider id</dt><dd>{{ m.provider_message_id }}</dd>{% endif %}
+</dl></div>
+{% if screening %}<h2>Screening</h2><pre>{{ screening }}</pre>{% endif %}
+{% if content.body %}<h2>Content</h2><pre>{{ content.body }}{% if content.url %}
+
+{{ content.url }}{% endif %}</pre>
+{% else %}<p class="muted">No content was rendered: Cue decided before rendering it.</p>{% endif %}
+{% endblock %}

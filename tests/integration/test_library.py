@@ -55,7 +55,7 @@ def test_a_night_across_the_autumn_clock_change(tmp_path: Path) -> None:
         "quiet_hours",
     )
     assert {(p.action, p.reason) for p in promos[1:]} == {
-        (Action.SUPPRESS, "frequency_cap: 1 per 1 day, 0:00:00")
+        (Action.SUPPRESS, "frequency_cap: 1 per 1 day")
     }
 
     clock.now = datetime(2026, 10, 25, 1, 30, tzinfo=UTC)
@@ -85,9 +85,9 @@ def test_a_night_across_the_autumn_clock_change(tmp_path: Path) -> None:
     billing = gate.check("grace", category="alerts", sender="billing-bot", key="billing-0")
     triage = gate.check("grace", category="alerts", sender="triage-bot", key="triage-0")
     assert [d.action for d in deploy] == [Action.SEND, Action.SUPPRESS]
-    assert deploy[1].reason == "agent_budget: 1 per 1:00:00"
+    assert deploy[1].reason == "agent_budget: 1 per 1 hour"
     assert billing.action is Action.SEND
-    assert (triage.action, triage.reason) == (Action.SUPPRESS, "frequency_cap: 2 per 1:00:00")
+    assert (triage.action, triage.reason) == (Action.SUPPRESS, "frequency_cap: 2 per 1 hour")
     for decision in (deploy[0], billing):
         outbox.deliver(decision, clock.now)
 

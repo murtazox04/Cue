@@ -186,7 +186,7 @@ async def test_messages_scheduled_for_later_only_count_near_their_send_time(
         "queued",
         "suppressed",
     ]
-    assert crowded["status_reason"] == "frequency_cap: 1 per 1 day, 0:00:00"
+    assert crowded["status_reason"] == "frequency_cap: 1 per 1 day"
 
 
 @pytest.mark.usefixtures("person")

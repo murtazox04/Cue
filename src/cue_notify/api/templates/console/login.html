@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block body %}
+<h1>Decision explorer</h1>
+<p class="lead">Sign in with an admin API key to see what Cue decided for each person, and why.</p>
+{% if unavailable %}<p class="error">{{ unavailable }}</p>{% else %}
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+<form method="post" action="{{ base }}/console/login" class="inline">
+<input type="password" name="key" placeholder="ck_…" autocomplete="off" required>
+<button>Sign in</button></form>
+<p><small>The key is checked once; the session lasts 8 hours and ends when the key is
+revoked. Create one with <code>cuectl keys create console</code>.</small></p>
+{% endif %}{% endblock %}
