@@ -7,8 +7,9 @@ a discussion to argue for a change in priorities.
 
 ## Now
 
-- [ ] Decision explorer and admin UI: "why didn't this person get it?", rule and
-      template editing with dry runs
+- [x] Decision explorer: "why didn't this person get it?", per-person timelines and
+      dry runs (read-only, at `/console`)
+- [ ] Admin UI: editing rules, templates and categories from the console
 - [x] Delivery feedback: bounces and complaints suppress automatically; health-based
       route fallback
 - [x] More connectors: APNs, Amazon SES, Resend, Slack

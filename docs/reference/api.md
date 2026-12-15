@@ -60,6 +60,7 @@ The complete, always-current reference is generated from the code: open
 | `GET`, `POST /preferences/{token}` | none (the token) | Hosted preference page. |
 | `GET`, `POST /preferences/{token}/unsubscribe` | none (the token) | Confirmation page and RFC 8058 one-click unsubscribe. |
 | `GET`, `POST /review/{token}` | none (the token) | One-time review page for a held message or approval request. |
+| `/console` | `admin` (sign-in) | The read-only [decision explorer](../guides/console.md); needs `api.secret_key`. |
 | `GET /healthz`, `GET /readyz` | none | Liveness and readiness (checks the database). |
 | `GET /metrics` | none | Prometheus metrics, only with `metrics = true`; keep it off public ingress. |
 | `GET /docs`, `/redoc`, `/openapi.json` | none | Interactive docs and the OpenAPI schema, unless `api.docs = false`. |

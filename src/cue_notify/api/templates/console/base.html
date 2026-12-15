@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>{{ title }} · Cue</title>{{ style }}</head>
+<body>
+{% if csrf %}<header><div><strong>Cue decision explorer</strong>
+<a href="{{ base }}/console">Overview</a><a href="{{ base }}/console/simulate">Dry run</a>
+<form method="post" action="{{ base }}/console/logout"><input type="hidden" name="csrf" value="{{ csrf }}">
+<button class="link">Sign out</button></form></div></header>{% endif %}
+<main>{% block body %}{% endblock %}</main></body></html>

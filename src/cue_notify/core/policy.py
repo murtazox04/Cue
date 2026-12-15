@@ -141,8 +141,19 @@ def expired(at: datetime, expires_at: datetime | None) -> bool:
     return expires_at is not None and at >= expires_at
 
 
+def describe_period(period: timedelta) -> str:
+    """``1 day``, ``12 hours``, ``1 day 6 hours``: how people say a window."""
+    seconds = int(period.total_seconds())
+    parts: list[str] = []
+    for name, size in (("day", 86_400), ("hour", 3_600), ("minute", 60), ("second", 1)):
+        count, seconds = divmod(seconds, size)
+        if count:
+            parts.append(f"{count} {name}{'' if count == 1 else 's'}")
+    return " ".join(parts) or "0 seconds"
+
+
 def limit_reason(reason: SuppressionReason, cap: FrequencyCap) -> str:
-    return f"{reason}: {cap.limit} per {cap.period}"
+    return f"{reason}: {cap.limit} per {describe_period(cap.period)}"
 
 
 def rolling_peak(times: Iterable[datetime], at: datetime, period: timedelta) -> int:

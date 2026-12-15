@@ -377,7 +377,7 @@ async def test_agent_digest_counts_against_its_budget_and_importance_ceiling(
     assert (sent["status"], sent["agent"], sent["importance"]) == ("sent", "comment-bot", "normal")
     over = await digest_message(client, (await client.get(f"/v1/digests/{second['id']}")).json())
     assert (over["status"], over["agent"]) == ("suppressed", "comment-bot")
-    assert over["status_reason"] == "agent_budget: 1 per 1 day, 0:00:00"
+    assert over["status_reason"] == "agent_budget: 1 per 1 day"
     assert [d.content.title for d in push.sent] == ["2 new comments"]
     mine = (await client.get("/v1/messages", params={"agent": "comment-bot"})).json()["items"]
     assert len(mine) == 2

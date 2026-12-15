@@ -57,9 +57,9 @@ walks through a whole night, including the autumn clock change.
    (`suppress`, reason `cooldown`).
 5. **Expiry.** The send time is at or after `expires_at` (`suppress`, reason `expired`).
 6. **Frequency caps.** A rolling window of the category's caps is full (`suppress`,
-   reason `frequency_cap: 1 per 1 day, 0:00:00`).
+   reason `frequency_cap: 1 per 1 day`).
 7. **Sender budget.** The `sender` used up its budget for this person, across all
-   categories (`suppress`, reason `agent_budget: 3 per 1:00:00`).
+   categories (`suppress`, reason `agent_budget: 3 per 1 hour`).
 8. **Send or defer.** `send` if the send time is now, otherwise `defer` until it.
 
 Only `critical` messages in a category listed in `essential` skip quiet hours and caps,

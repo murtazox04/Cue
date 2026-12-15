@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block body %}
+<h1>{{ e.name }}</h1>
+<p class="lead">{% if recipient %}For <a href="{{ base }}/console/recipients/{{ recipient_path }}">{{ recipient }}</a> · {% endif %}
+from {{ e.source }} · occurred {{ occurred }} · {{ e.status }}</p>
+{% if e.error %}<p class="error">{{ e.error }}</p>{% endif %}
+<h2>Rules</h2>{% include "outcomes.html" %}
+<h2>Data</h2><pre>{{ data }}</pre>
+{% endblock %}

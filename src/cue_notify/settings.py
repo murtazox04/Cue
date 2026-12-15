@@ -176,6 +176,13 @@ class ApiSettings(BaseModel):
     product_name: str | None = Field(
         default=None, max_length=100, description="Shown on the hosted preference page."
     )
+    console: bool = Field(
+        default=True,
+        description=(
+            "Serve the read-only decision explorer at /console. Sign-in needs an admin key, "
+            "and the session is signed with secret_key, so it stays off without one."
+        ),
+    )
     max_body_bytes: int = Field(
         default=1_048_576, ge=65_536, description="Larger request bodies are refused (413)."
     )

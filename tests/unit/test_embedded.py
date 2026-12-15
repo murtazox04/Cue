@@ -103,7 +103,7 @@ def test_frequency_cap_suppresses_with_the_server_reason(gate: Gate) -> None:
     second = gate.check("ada", category="marketing")
     assert first.action is Action.SEND
     assert second.action is Action.SUPPRESS
-    assert second.reason == "frequency_cap: 1 per 1 day, 0:00:00"
+    assert second.reason == "frequency_cap: 1 per 1 day"
     assert gate.check("grace", category="marketing").action is Action.SEND
 
 
@@ -243,13 +243,13 @@ def test_senders_share_category_caps_but_have_their_own_budgets(clock: Clock) ->
         over_budget = gate.check("ada", category="alerts", sender="triage-bot")
         other = gate.check("ada", category="billing", sender="billing-bot")
         assert first.action is Action.SEND
-        assert over_budget.reason == "agent_budget: 1 per 1 day, 0:00:00"
+        assert over_budget.reason == "agent_budget: 1 per 1 day"
         assert other.action is Action.SEND
         assert gate.check("grace", category="alerts", sender="triage-bot").action is Action.SEND
         gate.check("ada", category="alerts")
         gate.check("ada", category="alerts")
         capped = gate.check("ada", category="alerts", sender="new-bot")
-        assert capped.reason == "frequency_cap: 3 per 1 day, 0:00:00"
+        assert capped.reason == "frequency_cap: 3 per 1 day"
 
 
 def test_digest_collects_items_into_one_due_batch(gate: Gate, clock: Clock) -> None:
